@@ -3,7 +3,7 @@ import OSLog
 
 /// Repository: the folder the app writes for the widget and the widget reads.
 struct WidgetSnapshotStore: Sendable {
-    private static let logger = Logger(subsystem: "com.mostafa.CarStreamTV", category: "WidgetSnapshotStore")
+    private static let logger = Logger(subsystem: "com.mostafa.CasaCarTV", category: "WidgetSnapshotStore")
 
     private let directory: URL
     private var snapshotURL: URL { directory.appending(path: "snapshot.json") }

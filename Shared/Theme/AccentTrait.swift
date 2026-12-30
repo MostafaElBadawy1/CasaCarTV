@@ -5,7 +5,7 @@ import SwiftUI
 struct AccentTrait: UITraitDefinition {
     static let defaultValue = AccentChoice.amber
     static let affectsColorAppearance = true
-    static let identifier = "com.mostafa.CarStreamTV.accent"
+    static let identifier = "com.mostafa.CasaCarTV.accent"
 }
 
 private struct AccentKey: UITraitBridgedEnvironmentKey {

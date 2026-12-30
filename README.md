@@ -6,17 +6,17 @@ Live TV, movies, series and websites on iPhone, with video on the CarPlay screen
 
 ## Run it
 
-1. Open `CarStreamTV.xcodeproj` and choose the `CarStreamTV` scheme. It is the only one.
+1. Open `CasaCarTV.xcodeproj` and choose the `CasaCarTV` scheme. It is the only one.
 2. Pick your iPhone or a simulator and press Run.
 
-The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` in `Config/Shared.xcconfig`. Changing the ID removes the app from CarPlay and hides saved playlists.
+The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` in `Config/Shared.xcconfig`. Changing the ID removes the app from CarPlay and hides saved playlists. The old name `CarStreamTV` also stays in the App Group and in the names of saved data, for the same reason.
 
 **Disconnect CarPlay before you press Run.** If the app is replaced while the car is connected, its CarPlay icon turns gray and stops opening until you reconnect.
 
 ## Test it
 
 ```bash
-xcodebuild test -project CarStreamTV.xcodeproj -scheme CarStreamTV -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+xcodebuild test -project CasaCarTV.xcodeproj -scheme CasaCarTV -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
 ```bash

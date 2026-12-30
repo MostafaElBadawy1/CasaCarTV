@@ -1,11 +1,11 @@
 #include "Shared.xcconfig"
 // The bundle ID in Shared.xcconfig keeps the ".CarPlay" suffix on purpose: Apple's CarPlay entitlement
 // and the user's saved playlists both belong to this ID. Changing it loses both.
-PRODUCT_NAME = CarStreamTV
+PRODUCT_NAME = CasaCarTV
 PRODUCT_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER)
-INFOPLIST_FILE = CarStreamTV/Resources/Info.plist
+INFOPLIST_FILE = CasaCarTV/Resources/Info.plist
 GENERATE_INFOPLIST_FILE = NO
-CODE_SIGN_ENTITLEMENTS = CarStreamTV/Resources/CarStreamTV.entitlements
+CODE_SIGN_ENTITLEMENTS = CasaCarTV/Resources/CasaCarTV.entitlements
 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
 ENABLE_DEBUG_DYLIB = NO
 LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
