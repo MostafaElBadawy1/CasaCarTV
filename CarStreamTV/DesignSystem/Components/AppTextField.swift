@@ -8,6 +8,7 @@ struct AppTextField: View {
     var isAddress = false
     var submitLabel: SubmitLabel = .go
     let onSubmit: () -> Void
+    @FocusState private var isFocused: Bool
 
     var body: some View {
         HStack(spacing: AppDimensions.spaceS) {
@@ -18,6 +19,7 @@ struct AppTextField: View {
                 .keyboardType(isAddress ? .webSearch : .default)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+                .focused($isFocused)
                 .submitLabel(submitLabel)
                 .onSubmit(onSubmit)
             if !text.isEmpty {
@@ -27,5 +29,8 @@ struct AppTextField: View {
         .padding(.leading, AppDimensions.spaceM)
         .frame(minHeight: AppDimensions.minTouchTarget)
         .background(AppColors.surfaceRaised, in: .rect(cornerRadius: AppDimensions.radiusM))
+        // The system field only takes taps on its line of text, about half the height of the box.
+        .contentShape(.rect(cornerRadius: AppDimensions.radiusM))
+        .onTapGesture { isFocused = true }
     }
 }
