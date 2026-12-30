@@ -23,6 +23,8 @@ final class WebAppsManager: NSObject, ObservableObject {
         config.defaultWebpagePreferences.allowsContentJavaScript = true
         config.applicationNameForUserAgent = "Version/18.0 Mobile/15E148 Safari/604.1"
 
+        videoZoom.install(in: config)
+
         let wv = WKWebView(frame: .zero, configuration: config)
         wv.isOpaque = true
         wv.backgroundColor = .black
@@ -64,6 +66,7 @@ final class WebAppsManager: NSObject, ObservableObject {
 
     private let bookmarkStorage: BookmarkStorage
     private let typist = WebPageTypist()
+    private lazy var videoZoom = WebVideoZoom { [weak self] in self?.isVideoZoomed = false }
     private var cancellables = Set<AnyCancellable>()
 
     init(bookmarkStorage: BookmarkStorage) {
@@ -194,10 +197,15 @@ final class WebAppsManager: NSObject, ObservableObject {
         setVideoZoomed(!isVideoZoomed)
     }
 
-    func setVideoZoomed(_ zoomed: Bool) {
-        isVideoZoomed = zoomed
-        guard let wv = _webView else { return }
-        wv.evaluateJavaScript(zoomed ? WebPageScripts.zoomVideo : WebPageScripts.unzoomVideo, completionHandler: nil)
+    /// The button follows the page: it only says "zoomed" once a video really fills the screen.
+    private func setVideoZoomed(_ zoomed: Bool) {
+        guard let webView = _webView else { return }
+        guard zoomed else {
+            isVideoZoomed = false
+            Task { await videoZoom.stop(in: webView) }
+            return
+        }
+        Task { isVideoZoomed = await videoZoom.start(in: webView) }
     }
 
     func scrollPage(deltaY: CGFloat) {
@@ -273,6 +281,10 @@ final class WebAppsManager: NSObject, ObservableObject {
 // MARK: - WKNavigationDelegate & WKUIDelegate
 
 extension WebAppsManager: WKNavigationDelegate, WKUIDelegate {
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation?) {
+        isVideoZoomed = false
+    }
+
     func webView(
         _ webView: WKWebView,
         createWebViewWith configuration: WKWebViewConfiguration,
