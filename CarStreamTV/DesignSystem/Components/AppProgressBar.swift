@@ -6,7 +6,7 @@ struct AppProgressBar: View {
 
     var body: some View {
         ProgressView(value: min(max(value, 0), 1))
-            .tint(AppColors.accentFill)
+            .tint(AppColors.accent)
             .accessibilityLabel("Progress")
     }
 }

@@ -12,6 +12,7 @@ final class AppSettings: ObservableObject {
         static let liveBufferPreset = "carstreamtv.liveBufferPreset.v1"
         static let maxBitratePreset = "carstreamtv.maxBitratePreset.v1"
         static let appearance = "carstreamtv.appearance.v1"
+        static let accent = "carstreamtv.accent.v1"
     }
 
     @Published var defaultAspectFill: Bool { didSet { defaults.set(defaultAspectFill, forKey: Keys.defaultAspectFill) } }
@@ -21,6 +22,7 @@ final class AppSettings: ObservableObject {
     @Published var liveBufferPreset: LiveBufferPreset { didSet { defaults.set(liveBufferPreset.rawValue, forKey: Keys.liveBufferPreset) } }
     @Published var maxBitratePreset: MaxBitratePreset { didSet { defaults.set(maxBitratePreset.rawValue, forKey: Keys.maxBitratePreset) } }
     @Published var appearance: AppAppearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
+    @Published var accent: AccentChoice { didSet { defaults.set(accent.rawValue, forKey: Keys.accent) } }
 
     private let defaults: UserDefaults
 
@@ -33,5 +35,6 @@ final class AppSettings: ObservableObject {
         liveBufferPreset = defaults.choice(Keys.liveBufferPreset, default: .balanced)
         maxBitratePreset = defaults.choice(Keys.maxBitratePreset, default: .auto)
         appearance = defaults.choice(Keys.appearance, default: .system)
+        accent = defaults.choice(Keys.accent, default: .amber)
     }
 }

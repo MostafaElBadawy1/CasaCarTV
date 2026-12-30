@@ -20,7 +20,7 @@ struct PlayerView: View {
                 }
                 .padding(.bottom, AppDimensions.spaceXL)
             }
-            .background(AppColors.background)
+            .background { AppArtworkWash(url: player.currentItem?.logoURL) }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     AppIconButton(symbol: "chevron.down", label: "Close player", font: .body) { dismiss() }

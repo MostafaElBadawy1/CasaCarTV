@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Light, dark, or whatever the iPhone uses.
+/// Light or dark, and the accent color.
 struct AppearanceSettings: View {
     @EnvironmentObject private var settings: AppSettings
 
@@ -9,6 +9,7 @@ struct AppearanceSettings: View {
             Picker("Appearance", selection: $settings.appearance) {
                 ForEach(AppAppearance.allCases) { AppText(verbatim: $0.displayName).tag($0) }
             }
+            AccentPicker(selection: $settings.accent)
         }
         .listRowBackground(AppColors.surface)
     }

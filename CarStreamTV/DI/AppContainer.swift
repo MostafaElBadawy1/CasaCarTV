@@ -1,4 +1,6 @@
+import Combine
 import Foundation
+import WidgetKit
 
 /// Builds every long-lived object once and connects them. Nothing else creates shared state.
 @MainActor
@@ -9,12 +11,14 @@ final class AppContainer {
     let player: StreamPlayerManager
     let imageCache: ImageCache
     let router: AppRouter
+    private let widgetPublisher: WidgetPublisher?
 
     init(
         defaults: UserDefaults = .standard,
         catalogDirectory: URL = LibraryStorage.defaultDirectory,
         xtream: any XtreamServicing = XtreamAPIClient(),
-        credentials: any CredentialStoring = KeychainCredentialStore()
+        credentials: any CredentialStoring = KeychainCredentialStore(),
+        widgetStorage: WidgetSnapshotStore? = .shared()
     ) {
         let settings = AppSettings(defaults: defaults)
         let imageCache = ImageCache()
@@ -42,6 +46,14 @@ final class AppContainer {
         self.store = store
         self.webApps = webApps
         self.player = player
-        router = AppRouter(player: player, webApps: webApps)
+        router = AppRouter(player: player, webApps: webApps, store: store)
+        widgetPublisher = widgetStorage.map { storage in
+            WidgetPublisher(
+                content: store.$favorites.combineLatest(store.$watchHistory, settings.$accent).map(WidgetContent.init),
+                storage: storage,
+                imageCache: imageCache,
+                reload: { WidgetCenter.shared.reloadAllTimelines() }
+            )
+        }
     }
 }

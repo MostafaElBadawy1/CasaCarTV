@@ -16,6 +16,6 @@ struct TestStorage {
     }
 
     func container(xtream: XtreamStub = XtreamStub()) -> AppContainer {
-        AppContainer(defaults: defaults, catalogDirectory: directory, xtream: xtream, credentials: credentials)
+        AppContainer(defaults: defaults, catalogDirectory: directory, xtream: xtream, credentials: credentials, widgetStorage: nil)
     }
 }

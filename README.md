@@ -9,7 +9,7 @@ Live TV, movies, series and websites on iPhone, with video on the CarPlay screen
 1. Open `CarStreamTV.xcodeproj` and choose the `CarStreamTV` scheme. It is the only one.
 2. Pick your iPhone or a simulator and press Run.
 
-The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` in `Config/App-Base.xcconfig`. Changing the ID removes the app from CarPlay and hides saved playlists.
+The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` in `Config/Shared.xcconfig`. Changing the ID removes the app from CarPlay and hides saved playlists.
 
 **Disconnect CarPlay before you press Run.** If the app is replaced while the car is connected, its CarPlay icon turns gray and stops opening until you reconnect.
 
@@ -32,8 +32,17 @@ swiftlint
 | `Domain` | Models, rules and protocols, with no UI |
 | `Data` | Server, playlist parsing, storage, player and web page control |
 | `DI` | `AppContainer`, which builds and connects shared objects |
-| `DesignSystem` | Colors, type, spacing and `App*` components |
-| `Resources` | Info.plist, permissions, icon and colors |
+| `DesignSystem` | `App*` components and styles |
+| `Resources` | Info.plist, permissions and icon |
+
+Beside the app folder:
+
+| Folder | Holds |
+|---|---|
+| `Shared` | Colors, type, spacing, links and saved widget data, used by the app and the widget |
+| `VeloTVWidget` | The Home Screen widget |
+
+The app writes the widget's data to the App Group `group.com.mostafa.CarStreamTV`. Never put stream links there: they contain the playlist password.
 
 New files are picked up automatically; the project uses synchronized folders.
 

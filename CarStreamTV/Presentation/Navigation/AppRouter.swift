@@ -12,10 +12,12 @@ final class AppRouter {
 
     @ObservationIgnored private let player: StreamPlayerManager
     @ObservationIgnored private let webApps: WebAppsManager
+    @ObservationIgnored private let store: AppStore
     @ObservationIgnored private var cancellables = Set<AnyCancellable>()
 
-    init(player: StreamPlayerManager, webApps: WebAppsManager) {
+    init(player: StreamPlayerManager, webApps: WebAppsManager, store: AppStore) {
         self.player = player
+        self.store = store
         self.webApps = webApps
         player.$currentItem
             .map { $0?.id }
@@ -30,6 +32,15 @@ final class AppRouter {
             player.play(item: item, inQueue: queue)
         }
         isPlayerPresented = true
+    }
+
+    /// Plays only what is already in the user's favorites or history, whoever sent the link.
+    func open(_ link: DeepLink) {
+        guard case .play(let id) = link else { return }
+        let history = store.watchHistory.map(\.item)
+        guard let item = (store.favorites + history).first(where: { $0.id == id }) else { return }
+        tab = .home
+        play(item, in: (store.isFavorite(item) ? store.favorites : history).filter { $0.isLive == item.isLive })
     }
 
     func open(_ bookmark: WebAppBookmark) {

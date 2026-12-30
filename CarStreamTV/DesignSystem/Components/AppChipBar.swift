@@ -5,6 +5,7 @@ struct AppChipBar<ID: Hashable>: View {
     struct Chip: Identifiable {
         let id: ID
         let title: String
+        var mark: Color?
     }
 
     let chips: [Chip]
@@ -16,11 +17,14 @@ struct AppChipBar<ID: Hashable>: View {
                 ForEach(chips) { chip in
                     let isSelected = chip.id == selection
                     AppTappable(action: { selection = chip.id }, content: {
-                        AppText(
-                            verbatim: chip.title,
-                            font: AppFonts.tileTitle,
-                            color: isSelected ? AppColors.background : AppColors.textPrimary
-                        )
+                        HStack(spacing: 6) {
+                            if let mark = chip.mark, !isSelected { AppColorMark(color: mark) }
+                            AppText(
+                                verbatim: chip.title,
+                                font: AppFonts.tileTitle,
+                                color: isSelected ? AppColors.background : AppColors.textPrimary
+                            )
+                        }
                         .padding(.horizontal, AppDimensions.spaceM)
                         .frame(minHeight: 36)
                         .background(isSelected ? AppColors.textPrimary : AppColors.surfaceRaised, in: .rect(cornerRadius: AppDimensions.radiusM))

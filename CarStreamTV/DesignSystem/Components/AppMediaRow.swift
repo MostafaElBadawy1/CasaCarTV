@@ -6,6 +6,7 @@ struct AppMediaRow<Trailing: View>: View {
     let detail: String
     let artworkURL: URL?
     let placeholder: String
+    var mark: Color?
     var isPlaying = false
     var progress: Double?
     let action: () -> Void
@@ -20,8 +21,10 @@ struct AppMediaRow<Trailing: View>: View {
                     VStack(alignment: .leading, spacing: 2) {
                         AppText(verbatim: title, font: AppFonts.rowTitle, color: isPlaying ? AppColors.accent : AppColors.textPrimary)
                             .lineLimit(1)
-                        AppText(verbatim: detail, font: AppFonts.caption, color: AppColors.textSecondary)
-                            .lineLimit(1)
+                        HStack(spacing: 6) {
+                            if let mark { AppColorMark(color: mark) }
+                            AppText(verbatim: detail, font: AppFonts.caption, color: AppColors.textSecondary).lineLimit(1)
+                        }
                         if let progress { AppProgressBar(value: progress).padding(.top, 2) }
                     }
                     Spacer(minLength: 0)

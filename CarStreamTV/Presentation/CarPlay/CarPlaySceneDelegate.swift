@@ -1,4 +1,5 @@
 import CarPlay
+import Combine
 import UIKit
 
 /// Shows the app on the car screen: video in the window, buttons and lists on top.
@@ -10,6 +11,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private var controls: CarPlayMapControls?
     private var coordinator: CarPlayBrowserCoordinator?
     private var sessionConfiguration: CPSessionConfiguration?
+    private var accentObserver: AnyCancellable?
 
     func templateApplicationScene(
         _ templateApplicationScene: CPTemplateApplicationScene,
@@ -28,6 +30,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         let controls = CarPlayMapControls(container: container, coordinator: coordinator) { [weak screen] in screen?.showInfo() }
         window.rootViewController = screen
 
+        accentObserver = container.settings.$accent.sink { [weak window] in window?.traitOverrides.accentChoice = $0 }
         carWindow = window
         sessionConfiguration = session
         self.coordinator = coordinator
@@ -51,6 +54,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         container?.store.carPlayMode = .disconnected
         carWindow?.rootViewController = nil
         carWindow = nil
+        accentObserver = nil
         controls = nil
         coordinator = nil
         sessionConfiguration = nil

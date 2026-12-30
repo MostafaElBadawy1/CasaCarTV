@@ -47,6 +47,7 @@ struct LiveView: View {
             detail: store.currentProgram(for: channel)?.title ?? channel.categoryName,
             artworkURL: channel.logoURL,
             placeholder: "tv.fill",
+            mark: ChannelGenre(categoryName: channel.categoryName)?.color,
             isPlaying: router.playingItemID == channel.id,
             action: { router.play(channel, in: channels) },
             trailing: { FavoriteButton(item: channel) }

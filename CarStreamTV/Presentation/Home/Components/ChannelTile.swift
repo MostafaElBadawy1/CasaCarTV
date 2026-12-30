@@ -18,7 +18,10 @@ struct ChannelTile: View {
                         }
                     }
                 AppText(verbatim: channel.title, font: AppFonts.tileTitle).lineLimit(1)
-                AppText(verbatim: program?.title ?? channel.categoryName, font: AppFonts.caption, color: AppColors.textSecondary).lineLimit(1)
+                HStack(spacing: 6) {
+                    if let genre = ChannelGenre(categoryName: channel.categoryName) { AppColorMark(color: genre.color) }
+                    AppText(verbatim: program?.title ?? channel.categoryName, font: AppFonts.caption, color: AppColors.textSecondary).lineLimit(1)
+                }
                 if let program { AppProgressBar(value: program.progress) }
             }
             .frame(width: AppDimensions.channelTileWidth)

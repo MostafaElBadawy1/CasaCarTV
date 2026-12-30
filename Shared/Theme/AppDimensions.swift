@@ -18,4 +18,8 @@ enum AppDimensions {
     static let webTileWidth: CGFloat = 104
     static let posterMinWidth: CGFloat = 104
     static let posterMaxWidth: CGFloat = 170
+    static let heroPoster: CGFloat = 380
+    static let heroLogo: CGFloat = 270
+    static let heroLogoArt: CGFloat = 96
+    static let washHeight: CGFloat = 520
 }
