@@ -3,106 +3,65 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		38117422B09E49F37D62A919 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79ACADC1A168EB6DC0151DE1 /* AppDelegate.swift */; };
-		25F24F519DDDC9AB04730AF6 /* PhoneSceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4114915CC5A97FE35500B941 /* PhoneSceneDelegate.swift */; };
-		A11E0A32EE0B15CF87B00BE8 /* CarPlayBrowserCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10575CA2EC83E9F51BA38CD /* CarPlayBrowserCoordinator.swift */; };
-		5E83D5694EEB83071B306799 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF54ABE73AE2995DC74812E3 /* CarPlaySceneDelegate.swift */; };
-		E7E27ABA26D3D97CF565ED8F /* CarPlayVideoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DE74FF95E0EA554F526203 /* CarPlayVideoViewController.swift */; };
-		D3A59ED85B6CCF6A049182F3 /* MediaModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F66EB440A3027B385714C4 /* MediaModels.swift */; };
-		5933E5E0E3BC487374DFAFE6 /* XtreamDTOs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC38FA983955A4060452891 /* XtreamDTOs.swift */; };
-		8C5E472DAFEE24A89F52A76E /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178287C15E11AC18C4541DA2 /* AppStore.swift */; };
-		E8E9C60368C0530D91FD88E5 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB691BE0753B48FB70C93F3 /* ImageCache.swift */; };
-		7C9B5729008BCD215444678D /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED1831799BA35C92627AC59 /* KeychainHelper.swift */; };
-		3741EF938F432BEF7C4E7C9A /* StreamPlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8041CFE7E4A1DF6D509B0D5F /* StreamPlayerManager.swift */; };
-		0C5591D8623EF6FDF362C2BF /* DemoStreamsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4934006EE610F18DEBB33FB0 /* DemoStreamsProvider.swift */; };
-		2BB743436F26E8F07511B809 /* M3UParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9F0FA2DF14F7236EBCC215 /* M3UParser.swift */; };
-		DEB1D995AE4E4FCEFD9AB625 /* XtreamAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BB3153324E012D2CC4A5CAF /* XtreamAPIClient.swift */; };
-		EEC6D556BA87063054FDA817 /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B68CB5905CEF1A6799BE4B /* SharedComponents.swift */; };
-		50F93612E65EA5114BAEBB74 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED04821AADB9C99D8A04EB2 /* FavoritesView.swift */; };
-		45A32DC0698A848CFAD50130 /* LiveTVView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EA8A58F25A5A2820CDDDA7 /* LiveTVView.swift */; };
-		2D8C17EB3F12FCEF8EBC61AA /* MoviesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E0FF14397244C38E85CF87E /* MoviesView.swift */; };
-		8F59279C190C7EA8AA235A94 /* PhonePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8DE075E379CECDE27C53567 /* PhonePlayerView.swift */; };
-		2D1D2A654480E58DEF5737CF /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF4560010A79FA6DF0E0019 /* RootTabView.swift */; };
-		D7B65B2759249445DEB6E980 /* SeriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FD560C8EA2A56766E5A42D /* SeriesView.swift */; };
-		03F5AC4EF64AED7A40882830 /* SourcesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BD05A19B5005A53591B487 /* SourcesSettingsView.swift */; };
-		00A559AF8DAD85489A7EC338 /* VODLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E7BD6F3CF7952229A07B798 /* VODLibraryView.swift */; };
-		F4422D8398A8CB8A8EF8901B /* WebAppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D39DBA0DA63B583194E8D7 /* WebAppsView.swift */; };
-		29D5D2C238F35388A5538FA6 /* WebAppsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C232CDB4D1D8D5001628CA /* WebAppsManager.swift */; };
-		64D811F09805D7BB58805D29 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FCB24FEA60EE0B8304C26869 /* Assets.xcassets */; };
-		07C3CC6FCDC6E6026DE452E7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79ACADC1A168EB6DC0151DE1 /* AppDelegate.swift */; };
-		6C87E115EF122A7B7C4CB6AD /* PhoneSceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4114915CC5A97FE35500B941 /* PhoneSceneDelegate.swift */; };
-		0EE1E050B0BCE7561F0A7125 /* CarPlayBrowserCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10575CA2EC83E9F51BA38CD /* CarPlayBrowserCoordinator.swift */; };
-		BCD9229A38A367338D84D4DC /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF54ABE73AE2995DC74812E3 /* CarPlaySceneDelegate.swift */; };
-		E0D57D6EE2218A4A6A5CF054 /* CarPlayVideoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DE74FF95E0EA554F526203 /* CarPlayVideoViewController.swift */; };
-		B4F7BC6BBE13A3405FDA3024 /* MediaModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F66EB440A3027B385714C4 /* MediaModels.swift */; };
-		61D83A6CDA1A61C67C721433 /* XtreamDTOs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC38FA983955A4060452891 /* XtreamDTOs.swift */; };
-		3D94AD8A28AA84E5D4B08E6D /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178287C15E11AC18C4541DA2 /* AppStore.swift */; };
-		38EC64702B9EB2100898C82F /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB691BE0753B48FB70C93F3 /* ImageCache.swift */; };
-		F8BA05282F8EBB0423B4E895 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED1831799BA35C92627AC59 /* KeychainHelper.swift */; };
-		03CB04B4F1507F6F1FFEA84D /* StreamPlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8041CFE7E4A1DF6D509B0D5F /* StreamPlayerManager.swift */; };
-		D355B8DE69E591840973CDBB /* DemoStreamsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4934006EE610F18DEBB33FB0 /* DemoStreamsProvider.swift */; };
-		494DB13FDDD81CCE8DF8E94A /* M3UParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9F0FA2DF14F7236EBCC215 /* M3UParser.swift */; };
-		6FBDD8FF16AE250373A1DE37 /* XtreamAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BB3153324E012D2CC4A5CAF /* XtreamAPIClient.swift */; };
-		04EC76E9468866E31E826C23 /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B68CB5905CEF1A6799BE4B /* SharedComponents.swift */; };
-		A0A842F3DA336C5DCF9C11DC /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED04821AADB9C99D8A04EB2 /* FavoritesView.swift */; };
-		C7F340AB7F5620ED48DEAA8F /* LiveTVView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EA8A58F25A5A2820CDDDA7 /* LiveTVView.swift */; };
-		39EE5E3D963BD0B5BE8D2419 /* MoviesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E0FF14397244C38E85CF87E /* MoviesView.swift */; };
-		5BCB2D3F7298693BA963AF47 /* PhonePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8DE075E379CECDE27C53567 /* PhonePlayerView.swift */; };
-		5C37E12A3C33EAA3B489DBA9 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF4560010A79FA6DF0E0019 /* RootTabView.swift */; };
-		980461EC394C9BEB807EF992 /* SeriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FD560C8EA2A56766E5A42D /* SeriesView.swift */; };
-		C032B9742153C7A1E0220905 /* SourcesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BD05A19B5005A53591B487 /* SourcesSettingsView.swift */; };
-		9F447D175B4027F0ABAEB9D6 /* VODLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E7BD6F3CF7952229A07B798 /* VODLibraryView.swift */; };
-		9F55E1801A4ED32403156647 /* WebAppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D39DBA0DA63B583194E8D7 /* WebAppsView.swift */; };
-		5D96DA21061BFEDFC1A7B035 /* WebAppsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C232CDB4D1D8D5001628CA /* WebAppsManager.swift */; };
-		6758B5A47CC7D8E9CD12487E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FCB24FEA60EE0B8304C26869 /* Assets.xcassets */; };
-/* End PBXBuildFile section */
+/* Begin PBXContainerItemProxy section */
+		A10000000000000000000050 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000010;
+			remoteInfo = CarStreamTV;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		79ACADC1A168EB6DC0151DE1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate.swift"; sourceTree = "<group>"; };
-		4114915CC5A97FE35500B941 /* PhoneSceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhoneSceneDelegate.swift"; sourceTree = "<group>"; };
-		B10575CA2EC83E9F51BA38CD /* CarPlayBrowserCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CarPlayBrowserCoordinator.swift"; sourceTree = "<group>"; };
-		FF54ABE73AE2995DC74812E3 /* CarPlaySceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CarPlaySceneDelegate.swift"; sourceTree = "<group>"; };
-		85DE74FF95E0EA554F526203 /* CarPlayVideoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CarPlayVideoViewController.swift"; sourceTree = "<group>"; };
-		A4F66EB440A3027B385714C4 /* MediaModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MediaModels.swift"; sourceTree = "<group>"; };
-		8BC38FA983955A4060452891 /* XtreamDTOs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XtreamDTOs.swift"; sourceTree = "<group>"; };
-		178287C15E11AC18C4541DA2 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore.swift"; sourceTree = "<group>"; };
-		BCB691BE0753B48FB70C93F3 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImageCache.swift"; sourceTree = "<group>"; };
-		BED1831799BA35C92627AC59 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeychainHelper.swift"; sourceTree = "<group>"; };
-		8041CFE7E4A1DF6D509B0D5F /* StreamPlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StreamPlayerManager.swift"; sourceTree = "<group>"; };
-		4934006EE610F18DEBB33FB0 /* DemoStreamsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DemoStreamsProvider.swift"; sourceTree = "<group>"; };
-		6B9F0FA2DF14F7236EBCC215 /* M3UParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "M3UParser.swift"; sourceTree = "<group>"; };
-		3BB3153324E012D2CC4A5CAF /* XtreamAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XtreamAPIClient.swift"; sourceTree = "<group>"; };
-		D5B68CB5905CEF1A6799BE4B /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SharedComponents.swift"; sourceTree = "<group>"; };
-		CED04821AADB9C99D8A04EB2 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FavoritesView.swift"; sourceTree = "<group>"; };
-		14EA8A58F25A5A2820CDDDA7 /* LiveTVView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveTVView.swift"; sourceTree = "<group>"; };
-		0E0FF14397244C38E85CF87E /* MoviesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MoviesView.swift"; sourceTree = "<group>"; };
-		B8DE075E379CECDE27C53567 /* PhonePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhonePlayerView.swift"; sourceTree = "<group>"; };
-		6DF4560010A79FA6DF0E0019 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootTabView.swift"; sourceTree = "<group>"; };
-		E2FD560C8EA2A56766E5A42D /* SeriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SeriesView.swift"; sourceTree = "<group>"; };
-		89BD05A19B5005A53591B487 /* SourcesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SourcesSettingsView.swift"; sourceTree = "<group>"; };
-		2E7BD6F3CF7952229A07B798 /* VODLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VODLibraryView.swift"; sourceTree = "<group>"; };
-		F3D39DBA0DA63B583194E8D7 /* WebAppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WebAppsView.swift"; sourceTree = "<group>"; };
-		44C232CDB4D1D8D5001628CA /* WebAppsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WebAppsManager.swift"; sourceTree = "<group>"; };
-		FCB24FEA60EE0B8304C26869 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		B714AE17F5D767B2D922EC4C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A83D1615A497263457AC1BB1 /* CarStreamTV.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CarStreamTV.entitlements; sourceTree = "<group>"; };
-		D2CA23E505E4BF3DFD13E540 /* CarStreamTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "CarStreamTV.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		6971B629761374BC022A6D1A /* CarStreamTV-CarPlay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "CarStreamTV-CarPlay.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000011 /* CarStreamTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarStreamTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000021 /* CarStreamTVTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarStreamTVTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000031 /* App-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App-Debug.xcconfig"; sourceTree = "<group>"; };
+		A10000000000000000000032 /* App-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App-Release.xcconfig"; sourceTree = "<group>"; };
+		A10000000000000000000033 /* Tests-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tests-Debug.xcconfig"; sourceTree = "<group>"; };
+		A10000000000000000000034 /* Tests-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tests-Release.xcconfig"; sourceTree = "<group>"; };
+		A10000000000000000000035 /* App-Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App-Base.xcconfig"; sourceTree = "<group>"; };
+		A10000000000000000000036 /* Tests-Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tests-Base.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A10000000000000000000040 /* Exceptions for "CarStreamTV" folder in "CarStreamTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
+			);
+			target = A10000000000000000000010 /* CarStreamTV */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10000000000000000000041 /* CarStreamTV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A10000000000000000000040 /* Exceptions for "CarStreamTV" folder in "CarStreamTV" target */,
+			);
+			path = CarStreamTV;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000042 /* CarStreamTVTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CarStreamTVTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		3A5B79D38632DC171429B790 /* Frameworks */ = {
+		A10000000000000000000013 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B1ADFF492D066E2668004599 /* Frameworks */ = {
+		A10000000000000000000023 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -112,311 +71,173 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		6CB1DE2EBF7E9C6AD9A72130 /* App */ = {
+		A10000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				79ACADC1A168EB6DC0151DE1 /* AppDelegate.swift */,
-				4114915CC5A97FE35500B941 /* PhoneSceneDelegate.swift */,
+				A10000000000000000000041 /* CarStreamTV */,
+				A10000000000000000000042 /* CarStreamTVTests */,
+				A10000000000000000000003 /* Config */,
+				A10000000000000000000004 /* Products */,
 			);
-			path = "App";
 			sourceTree = "<group>";
 		};
-		21E550A429EA14270C093FCF /* CarPlay */ = {
+		A10000000000000000000003 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				B10575CA2EC83E9F51BA38CD /* CarPlayBrowserCoordinator.swift */,
-				FF54ABE73AE2995DC74812E3 /* CarPlaySceneDelegate.swift */,
-				85DE74FF95E0EA554F526203 /* CarPlayVideoViewController.swift */,
+				A10000000000000000000035 /* App-Base.xcconfig */,
+				A10000000000000000000031 /* App-Debug.xcconfig */,
+				A10000000000000000000032 /* App-Release.xcconfig */,
+				A10000000000000000000036 /* Tests-Base.xcconfig */,
+				A10000000000000000000033 /* Tests-Debug.xcconfig */,
+				A10000000000000000000034 /* Tests-Release.xcconfig */,
 			);
-			path = "CarPlay";
+			path = Config;
 			sourceTree = "<group>";
 		};
-		AB1B15CF3211CE453790EEFE /* Models */ = {
+		A10000000000000000000004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A4F66EB440A3027B385714C4 /* MediaModels.swift */,
-				8BC38FA983955A4060452891 /* XtreamDTOs.swift */,
-			);
-			path = "Models";
-			sourceTree = "<group>";
-		};
-		82E54314707044FE1825806D /* Persistence */ = {
-			isa = PBXGroup;
-			children = (
-				178287C15E11AC18C4541DA2 /* AppStore.swift */,
-				BCB691BE0753B48FB70C93F3 /* ImageCache.swift */,
-				BED1831799BA35C92627AC59 /* KeychainHelper.swift */,
-			);
-			path = "Persistence";
-			sourceTree = "<group>";
-		};
-		EBD23671C9633D1C636E4BCF /* Player */ = {
-			isa = PBXGroup;
-			children = (
-				8041CFE7E4A1DF6D509B0D5F /* StreamPlayerManager.swift */,
-			);
-			path = "Player";
-			sourceTree = "<group>";
-		};
-		28E6E04C21C0C9B95ACD8934 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				4934006EE610F18DEBB33FB0 /* DemoStreamsProvider.swift */,
-				6B9F0FA2DF14F7236EBCC215 /* M3UParser.swift */,
-				3BB3153324E012D2CC4A5CAF /* XtreamAPIClient.swift */,
-			);
-			path = "Services";
-			sourceTree = "<group>";
-		};
-		739A27314C176021415724C1 /* Components */ = {
-			isa = PBXGroup;
-			children = (
-				D5B68CB5905CEF1A6799BE4B /* SharedComponents.swift */,
-			);
-			path = "Components";
-			sourceTree = "<group>";
-		};
-		2CBAA4FB3E5B3ECFAA1BF437 /* Player */ = {
-			isa = PBXGroup;
-			children = (
-				B8DE075E379CECDE27C53567 /* PhonePlayerView.swift */,
-			);
-			path = "Player";
-			sourceTree = "<group>";
-		};
-		3EB0254B332FF0DC1A587CA6 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				739A27314C176021415724C1 /* Components */,
-				2CBAA4FB3E5B3ECFAA1BF437 /* Player */,
-				CED04821AADB9C99D8A04EB2 /* FavoritesView.swift */,
-				14EA8A58F25A5A2820CDDDA7 /* LiveTVView.swift */,
-				0E0FF14397244C38E85CF87E /* MoviesView.swift */,
-				6DF4560010A79FA6DF0E0019 /* RootTabView.swift */,
-				E2FD560C8EA2A56766E5A42D /* SeriesView.swift */,
-				89BD05A19B5005A53591B487 /* SourcesSettingsView.swift */,
-				2E7BD6F3CF7952229A07B798 /* VODLibraryView.swift */,
-				F3D39DBA0DA63B583194E8D7 /* WebAppsView.swift */,
-			);
-			path = "Views";
-			sourceTree = "<group>";
-		};
-		1AD0025E5BEE1F7020E81AD2 /* WebApps */ = {
-			isa = PBXGroup;
-			children = (
-				44C232CDB4D1D8D5001628CA /* WebAppsManager.swift */,
-			);
-			path = "WebApps";
-			sourceTree = "<group>";
-		};
-		3DF68C6C709305EDE16F8C46 /* CarStreamTV */ = {
-			isa = PBXGroup;
-			children = (
-				6CB1DE2EBF7E9C6AD9A72130 /* App */,
-				21E550A429EA14270C093FCF /* CarPlay */,
-				AB1B15CF3211CE453790EEFE /* Models */,
-				82E54314707044FE1825806D /* Persistence */,
-				EBD23671C9633D1C636E4BCF /* Player */,
-				28E6E04C21C0C9B95ACD8934 /* Services */,
-				3EB0254B332FF0DC1A587CA6 /* Views */,
-				1AD0025E5BEE1F7020E81AD2 /* WebApps */,
-				FCB24FEA60EE0B8304C26869 /* Assets.xcassets */,
-				B714AE17F5D767B2D922EC4C /* Info.plist */,
-				A83D1615A497263457AC1BB1 /* CarStreamTV.entitlements */,
-			);
-			path = "CarStreamTV";
-			sourceTree = "<group>";
-		};
-		FE09FC8ADF379301B19F0D84 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				D2CA23E505E4BF3DFD13E540 /* CarStreamTV.app */,
-				6971B629761374BC022A6D1A /* CarStreamTV-CarPlay.app */,
+				A10000000000000000000011 /* CarStreamTV.app */,
+				A10000000000000000000021 /* CarStreamTVTests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		9A0EEE607E926B387C97AC89 = {
-			isa = PBXGroup;
-			children = (
-				3DF68C6C709305EDE16F8C46 /* CarStreamTV */,
-				FE09FC8ADF379301B19F0D84 /* Products */,
-			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		21317789980C2FBEB2DB5D0C /* CarStreamTV */ = {
+		A10000000000000000000010 /* CarStreamTV */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A2158B1C956433775AB61729 /* Build configuration list for PBXNativeTarget "CarStreamTV" */;
+			buildConfigurationList = A10000000000000000000061 /* Build configuration list for PBXNativeTarget "CarStreamTV" */;
 			buildPhases = (
-				6E8BE98C1B0A0D2BD3F2BEF0 /* Sources */,
-				3A5B79D38632DC171429B790 /* Frameworks */,
-				39E8163AF5949B85B7581174 /* Resources */,
+				A10000000000000000000012 /* Sources */,
+				A10000000000000000000013 /* Frameworks */,
+				A10000000000000000000014 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = "CarStreamTV";
-			productName = "CarStreamTV";
-			productReference = D2CA23E505E4BF3DFD13E540 /* CarStreamTV.app */;
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000041 /* CarStreamTV */,
+			);
+			name = CarStreamTV;
+			productName = CarStreamTV;
+			productReference = A10000000000000000000011 /* CarStreamTV.app */;
 			productType = "com.apple.product-type.application";
 		};
-		89EFA6EAEB5120F22984B4F5 /* CarStreamTV-CarPlay */ = {
+		A10000000000000000000020 /* CarStreamTVTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1160FA1BA377D24908A4228D /* Build configuration list for PBXNativeTarget "CarStreamTV-CarPlay" */;
+			buildConfigurationList = A10000000000000000000062 /* Build configuration list for PBXNativeTarget "CarStreamTVTests" */;
 			buildPhases = (
-				B42BD21FAE934D21D5DD7AD7 /* Sources */,
-				B1ADFF492D066E2668004599 /* Frameworks */,
-				6BB9E37A1EA581D5D473BB72 /* Resources */,
+				A10000000000000000000022 /* Sources */,
+				A10000000000000000000023 /* Frameworks */,
+				A10000000000000000000024 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A10000000000000000000051 /* PBXTargetDependency */,
 			);
-			name = "CarStreamTV-CarPlay";
-			productName = "CarStreamTV-CarPlay";
-			productReference = 6971B629761374BC022A6D1A /* CarStreamTV-CarPlay.app */;
-			productType = "com.apple.product-type.application";
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000042 /* CarStreamTVTests */,
+			);
+			name = CarStreamTVTests;
+			productName = CarStreamTVTests;
+			productReference = A10000000000000000000021 /* CarStreamTVTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		1E57F3FB4B4E86236F5CD04D /* Project object */ = {
+		A10000000000000000000001 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1600;
-				LastUpgradeCheck = 1600;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
-					21317789980C2FBEB2DB5D0C = {
-						CreatedOnToolsVersion = 16.0;
+					A10000000000000000000010 = {
+						CreatedOnToolsVersion = 27.3;
 					};
-					89EFA6EAEB5120F22984B4F5 = {
-						CreatedOnToolsVersion = 16.0;
+					A10000000000000000000020 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = A10000000000000000000010;
 					};
 				};
 			};
-			buildConfigurationList = 3D9126472EB99A9F5312E13E /* Build configuration list for PBXProject "CarStreamTV" */;
-			compatibilityVersion = "Xcode 14.0";
+			buildConfigurationList = A10000000000000000000060 /* Build configuration list for PBXProject "CarStreamTV" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 9A0EEE607E926B387C97AC89;
-			productRefGroup = FE09FC8ADF379301B19F0D84 /* Products */;
+			mainGroup = A10000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A10000000000000000000004 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				21317789980C2FBEB2DB5D0C /* CarStreamTV */,
-				89EFA6EAEB5120F22984B4F5 /* CarStreamTV-CarPlay */,
+				A10000000000000000000010 /* CarStreamTV */,
+				A10000000000000000000020 /* CarStreamTVTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		39E8163AF5949B85B7581174 /* Resources */ = {
+		A10000000000000000000014 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				64D811F09805D7BB58805D29 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6BB9E37A1EA581D5D473BB72 /* Resources */ = {
+		A10000000000000000000024 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6758B5A47CC7D8E9CD12487E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		6E8BE98C1B0A0D2BD3F2BEF0 /* Sources */ = {
+		A10000000000000000000012 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				38117422B09E49F37D62A919 /* AppDelegate.swift in Sources */,
-				25F24F519DDDC9AB04730AF6 /* PhoneSceneDelegate.swift in Sources */,
-				A11E0A32EE0B15CF87B00BE8 /* CarPlayBrowserCoordinator.swift in Sources */,
-				5E83D5694EEB83071B306799 /* CarPlaySceneDelegate.swift in Sources */,
-				E7E27ABA26D3D97CF565ED8F /* CarPlayVideoViewController.swift in Sources */,
-				D3A59ED85B6CCF6A049182F3 /* MediaModels.swift in Sources */,
-				5933E5E0E3BC487374DFAFE6 /* XtreamDTOs.swift in Sources */,
-				8C5E472DAFEE24A89F52A76E /* AppStore.swift in Sources */,
-				E8E9C60368C0530D91FD88E5 /* ImageCache.swift in Sources */,
-				7C9B5729008BCD215444678D /* KeychainHelper.swift in Sources */,
-				3741EF938F432BEF7C4E7C9A /* StreamPlayerManager.swift in Sources */,
-				0C5591D8623EF6FDF362C2BF /* DemoStreamsProvider.swift in Sources */,
-				2BB743436F26E8F07511B809 /* M3UParser.swift in Sources */,
-				DEB1D995AE4E4FCEFD9AB625 /* XtreamAPIClient.swift in Sources */,
-				EEC6D556BA87063054FDA817 /* SharedComponents.swift in Sources */,
-				50F93612E65EA5114BAEBB74 /* FavoritesView.swift in Sources */,
-				45A32DC0698A848CFAD50130 /* LiveTVView.swift in Sources */,
-				2D8C17EB3F12FCEF8EBC61AA /* MoviesView.swift in Sources */,
-				8F59279C190C7EA8AA235A94 /* PhonePlayerView.swift in Sources */,
-				2D1D2A654480E58DEF5737CF /* RootTabView.swift in Sources */,
-				D7B65B2759249445DEB6E980 /* SeriesView.swift in Sources */,
-				03F5AC4EF64AED7A40882830 /* SourcesSettingsView.swift in Sources */,
-				00A559AF8DAD85489A7EC338 /* VODLibraryView.swift in Sources */,
-				F4422D8398A8CB8A8EF8901B /* WebAppsView.swift in Sources */,
-				29D5D2C238F35388A5538FA6 /* WebAppsManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B42BD21FAE934D21D5DD7AD7 /* Sources */ = {
+		A10000000000000000000022 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				07C3CC6FCDC6E6026DE452E7 /* AppDelegate.swift in Sources */,
-				6C87E115EF122A7B7C4CB6AD /* PhoneSceneDelegate.swift in Sources */,
-				0EE1E050B0BCE7561F0A7125 /* CarPlayBrowserCoordinator.swift in Sources */,
-				BCD9229A38A367338D84D4DC /* CarPlaySceneDelegate.swift in Sources */,
-				E0D57D6EE2218A4A6A5CF054 /* CarPlayVideoViewController.swift in Sources */,
-				B4F7BC6BBE13A3405FDA3024 /* MediaModels.swift in Sources */,
-				61D83A6CDA1A61C67C721433 /* XtreamDTOs.swift in Sources */,
-				3D94AD8A28AA84E5D4B08E6D /* AppStore.swift in Sources */,
-				38EC64702B9EB2100898C82F /* ImageCache.swift in Sources */,
-				F8BA05282F8EBB0423B4E895 /* KeychainHelper.swift in Sources */,
-				03CB04B4F1507F6F1FFEA84D /* StreamPlayerManager.swift in Sources */,
-				D355B8DE69E591840973CDBB /* DemoStreamsProvider.swift in Sources */,
-				494DB13FDDD81CCE8DF8E94A /* M3UParser.swift in Sources */,
-				6FBDD8FF16AE250373A1DE37 /* XtreamAPIClient.swift in Sources */,
-				04EC76E9468866E31E826C23 /* SharedComponents.swift in Sources */,
-				A0A842F3DA336C5DCF9C11DC /* FavoritesView.swift in Sources */,
-				C7F340AB7F5620ED48DEAA8F /* LiveTVView.swift in Sources */,
-				39EE5E3D963BD0B5BE8D2419 /* MoviesView.swift in Sources */,
-				5BCB2D3F7298693BA963AF47 /* PhonePlayerView.swift in Sources */,
-				5C37E12A3C33EAA3B489DBA9 /* RootTabView.swift in Sources */,
-				980461EC394C9BEB807EF992 /* SeriesView.swift in Sources */,
-				C032B9742153C7A1E0220905 /* SourcesSettingsView.swift in Sources */,
-				9F447D175B4027F0ABAEB9D6 /* VODLibraryView.swift in Sources */,
-				9F55E1801A4ED32403156647 /* WebAppsView.swift in Sources */,
-				5D96DA21061BFEDFC1A7B035 /* WebAppsManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		A10000000000000000000051 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000010 /* CarStreamTV */;
+			targetProxy = A10000000000000000000050 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
-		3092D7059CDF8F2CC5F60477 /* Debug */ = {
+		A10000000000000000000070 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -425,160 +246,79 @@
 			};
 			name = Debug;
 		};
-		1DB70E120F5B9BF8D00795DC /* Release */ = {
+		A10000000000000000000071 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		3CB8432CD09B60AD8821C055 /* Debug */ = {
+		A10000000000000000000072 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A10000000000000000000031 /* App-Debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HK3DJJFRK7;
-				ENABLE_DEBUG_DYLIB = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CarStreamTV/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mostafa.CarStreamTV";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
-		19A711C185AC1431CBD8C6C4 /* Release */ = {
+		A10000000000000000000073 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A10000000000000000000032 /* App-Release.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HK3DJJFRK7;
-				ENABLE_DEBUG_DYLIB = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CarStreamTV/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mostafa.CarStreamTV";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
-		90520D6FD472FEF9B64559A6 /* Debug */ = {
+		A10000000000000000000074 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A10000000000000000000033 /* Tests-Debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = "CarStreamTV/CarStreamTV.entitlements";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HK3DJJFRK7;
-				ENABLE_DEBUG_DYLIB = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CarStreamTV/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mostafa.CarStreamTV.CarPlay";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
-		595A5EF653D3BC924413E9E9 /* Release */ = {
+		A10000000000000000000075 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A10000000000000000000034 /* Tests-Release.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = "CarStreamTV/CarStreamTV.entitlements";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HK3DJJFRK7;
-				ENABLE_DEBUG_DYLIB = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CarStreamTV/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mostafa.CarStreamTV.CarPlay";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		3D9126472EB99A9F5312E13E /* Build configuration list for PBXProject "CarStreamTV" */ = {
+		A10000000000000000000060 /* Build configuration list for PBXProject "CarStreamTV" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				3092D7059CDF8F2CC5F60477 /* Debug */,
-				1DB70E120F5B9BF8D00795DC /* Release */,
+				A10000000000000000000070 /* Debug */,
+				A10000000000000000000071 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A2158B1C956433775AB61729 /* Build configuration list for PBXNativeTarget "CarStreamTV" */ = {
+		A10000000000000000000061 /* Build configuration list for PBXNativeTarget "CarStreamTV" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				3CB8432CD09B60AD8821C055 /* Debug */,
-				19A711C185AC1431CBD8C6C4 /* Release */,
+				A10000000000000000000072 /* Debug */,
+				A10000000000000000000073 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1160FA1BA377D24908A4228D /* Build configuration list for PBXNativeTarget "CarStreamTV-CarPlay" */ = {
+		A10000000000000000000062 /* Build configuration list for PBXNativeTarget "CarStreamTVTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				90520D6FD472FEF9B64559A6 /* Debug */,
-				595A5EF653D3BC924413E9E9 /* Release */,
+				A10000000000000000000074 /* Debug */,
+				A10000000000000000000075 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 1E57F3FB4B4E86236F5CD04D /* Project object */;
+	rootObject = A10000000000000000000001 /* Project object */;
 }

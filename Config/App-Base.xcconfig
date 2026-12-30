@@ -1,0 +1,22 @@
+// Single source of truth for the app target.
+// The bundle ID keeps the ".CarPlay" suffix on purpose: Apple's CarPlay entitlement
+// and the user's saved playlists both belong to this ID. Changing it loses both.
+APP_DISPLAY_NAME = VeloTV
+PRODUCT_NAME = CarStreamTV
+PRODUCT_BUNDLE_IDENTIFIER = com.mostafa.CarStreamTV.CarPlay
+INFOPLIST_FILE = CarStreamTV/Resources/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+CODE_SIGN_ENTITLEMENTS = CarStreamTV/Resources/CarStreamTV.entitlements
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM = HK3DJJFRK7
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+TARGETED_DEVICE_FAMILY = 1
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+SUPPORTS_MACCATALYST = NO
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ENABLE_DEBUG_DYLIB = NO
+SWIFT_VERSION = 6.0
+SWIFT_EMIT_LOC_STRINGS = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks

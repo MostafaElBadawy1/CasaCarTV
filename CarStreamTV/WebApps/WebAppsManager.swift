@@ -40,7 +40,7 @@ struct WebAppBookmark: Codable, Identifiable, Hashable, Sendable {
             id: "builtin_kick",
             name: "Kick",
             urlString: "https://kick.com",
-            symbolName: "bolt.tv.fill",
+            symbolName: "bolt.fill",
             accentName: "green",
             isBuiltIn: true
         ),
