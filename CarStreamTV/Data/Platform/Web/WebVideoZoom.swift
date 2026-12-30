@@ -56,7 +56,9 @@ final class WebVideoZoom: NSObject {
         html[data-carstream-zoom], html[data-carstream-zoom] body {
             overflow: hidden !important; background: #000 !important;
         }
-        video[data-carstream-zoom] {
+        html[data-carstream-zoom] body * { visibility: hidden !important; }
+        html[data-carstream-zoom] body video[data-carstream-zoom] {
+            visibility: visible !important;
             position: fixed !important; inset: 0 !important; margin: 0 !important; transform: none !important;
             width: 100vw !important; height: 100vh !important;
             max-width: none !important; max-height: none !important;

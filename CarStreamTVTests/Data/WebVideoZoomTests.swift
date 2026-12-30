@@ -83,4 +83,18 @@ struct WebVideoZoomTests {
         try await wait { !self.webApps.isVideoZoomed }
         #expect(try await evaluate("getComputedStyle(document.body).overflow !== 'hidden'"))
     }
+
+    @Test("hides the page's own bars, which sites draw above the player")
+    func hidesPageBars() async throws {
+        try await load(
+            "<header id='h' style='position:fixed;z-index:9'>Logo</header><div style='position:fixed;z-index:2'><video id='a'></video></div>",
+            marker: "one"
+        )
+        webApps.toggleFullscreenVideoFocus()
+        try await wait { self.webApps.isVideoZoomed }
+        #expect(try await evaluate("getComputedStyle(document.getElementById('h')).visibility === 'hidden'"))
+        #expect(try await evaluate("getComputedStyle(document.getElementById('a')).visibility === 'visible'"))
+        webApps.toggleFullscreenVideoFocus()
+        try await wait { try await self.evaluate("getComputedStyle(document.getElementById('h')).visibility === 'visible'") }
+    }
 }
