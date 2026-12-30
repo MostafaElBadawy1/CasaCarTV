@@ -14,20 +14,21 @@ struct PlaylistSettings: View {
                 }
             }
             AppMenuButton(title: "Add playlist", symbol: "plus") { isAdding = true }
+                // On one row, not the section: a section repeats these for every row and they cancel out.
+                .sheet(isPresented: $isAdding) { AddPlaylistView() }
+                .confirmationDialog(
+                    "Delete this playlist?",
+                    isPresented: Binding(get: { pendingDeletion != nil }, set: { if !$0 { pendingDeletion = nil } }),
+                    titleVisibility: .visible,
+                    presenting: pendingDeletion
+                ) { profile in
+                    AppMenuButton(title: "Delete \(profile.name)", role: .destructive) { store.deleteProfile(profile) }
+                }
             if let error = store.syncError {
                 AppText(verbatim: error, font: AppFonts.caption, color: AppColors.live)
             }
         }
         .listRowBackground(AppColors.surface)
-        .sheet(isPresented: $isAdding) { AddPlaylistView() }
-        .confirmationDialog(
-            "Delete this playlist?",
-            isPresented: Binding(get: { pendingDeletion != nil }, set: { if !$0 { pendingDeletion = nil } }),
-            titleVisibility: .visible,
-            presenting: pendingDeletion
-        ) { profile in
-            AppMenuButton(title: "Delete \(profile.name)", role: .destructive) { store.deleteProfile(profile) }
-        }
     }
 
     private func row(_ profile: PlaylistProfile) -> some View {
