@@ -11,6 +11,8 @@ Live TV, movies, series and websites on iPhone, with video on the CarPlay screen
 
 The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` in `Config/App-Base.xcconfig`. Changing the ID removes the app from CarPlay and hides saved playlists.
 
+**Disconnect CarPlay before you press Run.** If the app is replaced while the car is connected, its CarPlay icon turns gray and stops opening until you reconnect.
+
 ## Test it
 
 ```bash

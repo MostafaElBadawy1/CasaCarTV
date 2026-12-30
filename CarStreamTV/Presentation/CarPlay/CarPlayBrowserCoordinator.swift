@@ -1,4 +1,5 @@
 import CarPlay
+import Combine
 import UIKit
 
 /// Builds the lists the user browses on the car screen and starts what they pick.
@@ -16,6 +17,9 @@ final class CarPlayBrowserCoordinator: NSObject {
     let webApps: WebAppsManager
     let imageCache: ImageCache
     var searchResults: [String: CarPlaySearchResult] = [:]
+    /// The open Channels list, kept so it can fill in when the playlist finishes loading.
+    private weak var channelsTemplate: CPListTemplate?
+    private var cancellables = Set<AnyCancellable>()
 
     init(interfaceController: CPInterfaceController, sessionConfiguration: CPSessionConfiguration, container: AppContainer) {
         self.interfaceController = interfaceController
@@ -25,10 +29,24 @@ final class CarPlayBrowserCoordinator: NSObject {
         webApps = container.webApps
         imageCache = container.imageCache
         super.init()
+        store.$catalog.map { _ in }
+            .merge(with: store.$isSyncing.removeDuplicates().map { _ in })
+            .dropFirst(2)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] in self?.refreshChannels() }
+            .store(in: &cancellables)
     }
 
     func presentBrowser() {
-        push(makeChannelsTemplate(page: 0))
+        let template = makeChannelsTemplate(page: 0)
+        channelsTemplate = template
+        push(template)
+    }
+
+    private func refreshChannels() {
+        guard let channelsTemplate else { return }
+        channelsTemplate.emptyViewSubtitleVariants = [emptyChannelsMessage]
+        channelsTemplate.updateSections(makeChannelSections(page: 0))
     }
 
     func play(_ media: MediaItem, queue: [MediaItem]) {
@@ -73,7 +91,7 @@ final class CarPlayBrowserCoordinator: NSObject {
         let row = CPListItem(
             text: title,
             detailText: detail,
-            image: UIImage(systemName: symbol),
+            image: CarPlaySymbol.image(symbol),
             accessoryImage: nil,
             accessoryType: .disclosureIndicator
         )
@@ -86,7 +104,7 @@ final class CarPlayBrowserCoordinator: NSObject {
 
     /// A row that does something right away.
     func actionRow(_ title: String, detail: String, symbol: String, action: @escaping (CarPlayBrowserCoordinator) async -> Void) -> CPListItem {
-        let row = CPListItem(text: title, detailText: detail, image: UIImage(systemName: symbol))
+        let row = CPListItem(text: title, detailText: detail, image: CarPlaySymbol.image(symbol))
         row.handler = { [weak self] _, completion in
             Task { @MainActor in
                 if let self { await action(self) }

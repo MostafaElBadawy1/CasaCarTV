@@ -8,12 +8,20 @@ extension CarPlayBrowserCoordinator {
         let categorySymbol: String
     }
 
+    var emptyChannelsMessage: String {
+        EmptyChannelsMessage.text(playlistName: store.activeProfile?.name, isLoading: store.isSyncing)
+    }
+
     func makeChannelsTemplate(page: Int) -> CPListTemplate {
+        let template = CPListTemplate(title: "Channels", sections: makeChannelSections(page: page))
+        template.emptyViewTitleVariants = ["Channels"]
+        template.emptyViewSubtitleVariants = [emptyChannelsMessage]
+        return template
+    }
+
+    func makeChannelSections(page: Int) -> [CPListSection] {
         let catalog = store.catalog
-        guard !catalog.liveChannels.isEmpty || !catalog.movies.isEmpty || !catalog.series.isEmpty else {
-            return emptyTemplate("Channels", message: store.activeProfile.map { "\($0.name) has no channels yet." }
-                ?? "Open VeloTV on your iPhone to add a playlist.")
-        }
+        guard !catalog.liveChannels.isEmpty || !catalog.movies.isEmpty || !catalog.series.isEmpty else { return [] }
         var sections: [CPListSection] = []
         let shortcuts = page == 0 ? makeShortcutRows() : []
         if !shortcuts.isEmpty {
@@ -28,7 +36,7 @@ extension CarPlayBrowserCoordinator {
             ) { $0.makeChannelsTemplate(page: page + 1) }
             sections.append(CPListSection(items: rows, header: "Live TV", sectionIndexTitle: nil))
         }
-        return CPListTemplate(title: "Channels", sections: sections)
+        return sections
     }
 
     private func makeShortcutRows() -> [CPListItem] {
