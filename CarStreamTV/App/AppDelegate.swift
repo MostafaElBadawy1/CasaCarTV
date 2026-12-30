@@ -1,27 +1,20 @@
 import CarPlay
 import UIKit
 
+/// Owns the app's shared objects so the phone and car screens use the same ones.
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
-
-    func application(
-        _ application: UIApplication,
-        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
-    ) -> Bool {
-        // Warm shared singletons so CarPlay has instant access to cached playlists.
-        _ = AppStore.shared
-        _ = StreamPlayerManager.shared
-        return true
-    }
+    private(set) lazy var container = AppContainer()
 
     func application(
         _ application: UIApplication,
         configurationForConnecting connectingSceneSession: UISceneSession,
         options: UIScene.ConnectionOptions
     ) -> UISceneConfiguration {
-        if connectingSceneSession.role == .carTemplateApplication {
-            return UISceneConfiguration(name: "CarPlaySceneConfiguration", sessionRole: connectingSceneSession.role)
-        }
-        return UISceneConfiguration(name: "PhoneSceneConfiguration", sessionRole: connectingSceneSession.role)
+        let isCar = connectingSceneSession.role == .carTemplateApplication
+        return UISceneConfiguration(
+            name: isCar ? "CarPlaySceneConfiguration" : "PhoneSceneConfiguration",
+            sessionRole: connectingSceneSession.role
+        )
     }
 }

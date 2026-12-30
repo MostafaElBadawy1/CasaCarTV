@@ -1,0 +1,6 @@
+included: [CarStreamTV, CarStreamTVTests]
+line_length: { warning: 170, error: 200, ignores_urls: true }
+file_length: { warning: 400, error: 400 }
+type_body_length: { warning: 350, error: 400 }
+identifier_name: { min_length: 1, allowed_symbols: ["_"] }
+opt_in_rules: [force_unwrapping, implicitly_unwrapped_optional]

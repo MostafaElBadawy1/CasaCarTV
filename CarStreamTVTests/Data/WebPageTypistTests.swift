@@ -40,7 +40,10 @@ struct WebPageTypistTests {
 
     @Test("tells the page about the new text and submits the form")
     func firesInputAndSubmit() async throws {
-        let webView = try await page("<form onsubmit='window.sent=document.getElementById(\"s\").value;return false'><input id='s' oninput='window.heard=this.value'></form>")
+        let webView = try await page("""
+        <form onsubmit='window.sent=document.getElementById("s").value;return false'>
+        <input id='s' oninput='window.heard=this.value'></form>
+        """)
         #expect(await WebPageTypist().type("dogs", in: webView, target: .anyField) == .typed)
         #expect(try await value("window.heard", in: webView) == "dogs")
         #expect(try await value("window.sent", in: webView) == "dogs")
