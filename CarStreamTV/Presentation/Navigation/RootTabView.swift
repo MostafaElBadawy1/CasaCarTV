@@ -24,7 +24,8 @@ struct RootTabView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
                 .tag(AppTab.settings)
         }
-        .tint(AppColors.accent)
+        // The tab bar keeps its old color until it is handed a new one.
+        .tint(Color(uiColor: settings.accent.text))
         .sheet(isPresented: $router.isPlayerPresented) { PlayerView() }
         .preferredColorScheme(settings.appearance.colorScheme)
     }

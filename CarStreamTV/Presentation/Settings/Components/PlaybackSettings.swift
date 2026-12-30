@@ -21,10 +21,12 @@ struct PlaybackSettings: View {
             Picker("Live buffer", selection: $settings.liveBufferPreset) {
                 ForEach(LiveBufferPreset.allCases) { AppText(verbatim: $0.displayName).tag($0) }
             }
+            .id(settings.accent) // A menu keeps its old color until it is rebuilt.
             .onChange(of: settings.liveBufferPreset) { player.applyPlaybackSettings() }
             Picker("Maximum quality", selection: $settings.maxBitratePreset) {
                 ForEach(MaxBitratePreset.allCases) { AppText(verbatim: $0.displayName).tag($0) }
             }
+            .id(settings.accent) // A menu keeps its old color until it is rebuilt.
             .onChange(of: settings.maxBitratePreset) { player.applyPlaybackSettings() }
             Toggle("Reconnect live channels", isOn: $settings.autoReconnectLive).tint(AppColors.accentFill)
         }

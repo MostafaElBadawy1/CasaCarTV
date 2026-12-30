@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The four accent colors as swatches.
+/// The accent colors as swatches.
 struct AccentPicker: View {
     @Binding var selection: AccentChoice
 
