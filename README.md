@@ -1,17 +1,68 @@
-# CasaCarTV
+<div align="center">
+  <img src="docs/images/icon.png" width="120" alt="CasaCarTV icon: a car in front of a TV screen">
+  <h1>CasaCarTV</h1>
+  <p><strong>Your own live TV, movies, series and websites on iPhone, with video on the CarPlay screen.</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/iOS-17%2B-1B2538" alt="iOS 17 or later">
+    <img src="https://img.shields.io/badge/Swift-6-F05138" alt="Swift 6">
+    <img src="https://img.shields.io/badge/UI-SwiftUI%20%2B%20CarPlay-1B2538" alt="SwiftUI and CarPlay">
+    <img src="https://img.shields.io/badge/dependencies-none-2A7F62" alt="No dependencies">
+  </p>
+</div>
 
-Live TV, movies, series and websites on iPhone, with video on the CarPlay screen.
+> [!WARNING]
+> **Watch only while parked.** The app does not detect whether the car is moving and will not stop video for you.
 
-**Watch only while parked.** The app does not detect whether the car is moving.
+<p align="center">
+  <img src="docs/images/carplay.png" width="720" alt="CasaCarTV on the CarPlay screen with channel, web and playback buttons">
+</p>
+
+| Home | Home, dark | Live | Settings |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/home-light.png" width="200" alt="Home in light mode"> | <img src="docs/images/home-dark.png" width="200" alt="Home in dark mode"> | <img src="docs/images/live-dark.png" width="200" alt="Live channels with category filters"> | <img src="docs/images/settings.png" width="200" alt="Settings with accent colors"> |
+
+## What it does
+
+**Watch**
+- Plays M3U playlists (from a link or a file) and Xtream Codes accounts
+- Live channels with what's on now, movies, and series with episodes
+- Resume, favorites, watch history, audio and subtitle choice, and AirPlay
+
+**In the car**
+- Browse channels, favorites, your library and websites from the CarPlay screen
+- Send a web page to the car, then type into it and control it from the phone
+- Enlarge a web page's video to fill the screen
+
+**On the phone**
+- Home puts search, resume, your channels and websites on one page
+- Home Screen widget with your last watched title and starred channels
+- Light and dark modes, with five accent colors: amber, teal, coral, lime and blue
+
+CasaCarTV is only a player. **It includes no channels or subscriptions**, apart from a few public test streams. Use sources you have the right to watch.
 
 ## Run it
 
-1. Open `CasaCarTV.xcodeproj` and choose the `CasaCarTV` scheme. It is the only one.
-2. Pick your iPhone or a simulator and press Run.
+You need a Mac with Xcode that supports Swift 6, and an iPhone or simulator on iOS 17 or later. CasaCarTV is developed with Xcode 27.3.
 
-The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` in `Config/Shared.xcconfig`. Changing the ID removes the app from CarPlay and hides saved playlists. The old name `CarStreamTV` also stays in the App Group and in the names of saved data, for the same reason.
+```bash
+git clone https://github.com/MostafaElBadawy1/CasaCarTV.git
+```
 
-**Disconnect CarPlay before you press Run.** If the app is replaced while the car is connected, its CarPlay icon turns gray and stops opening until you reconnect.
+1. Open `CasaCarTV.xcodeproj` and choose the `CasaCarTV` scheme.
+2. To run on a simulator, pick one and press **Run**.
+3. To run on your own iPhone, first change these values in `Config/Shared.xcconfig` to yours:
+
+| Setting | Change it to |
+|---|---|
+| `DEVELOPMENT_TEAM` | Your Apple team ID |
+| `APP_BUNDLE_IDENTIFIER` | An app ID you own |
+| `APP_GROUP_IDENTIFIER` | An App Group you own, starting with `group.` |
+
+### CarPlay permission
+
+Apple has to [grant the CarPlay permission](https://developer.apple.com/carplay/) to your app ID. Without it, signing for an iPhone fails. To run the phone app alone, remove `com.apple.developer.carplay-maps` from `CasaCarTV/Resources/CasaCarTV.entitlements`.
+
+**Disconnect CarPlay before you press Run.** Replacing the app while the car is connected turns its CarPlay icon gray until you reconnect. If CarPlay still shows an old icon after you change it, restart the iPhone.
 
 ## Test it
 
@@ -19,35 +70,52 @@ The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` i
 xcodebuild test -project CasaCarTV.xcodeproj -scheme CasaCarTV -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
+Use the name of any simulator you have. Code style is checked with [SwiftLint](https://github.com/realm/SwiftLint):
+
 ```bash
 swiftlint
 ```
 
-## Where things live
+## How it's built
+
+SwiftUI on the phone, UIKit and CarPlay templates in the car, AVFoundation for playback and WebKit for websites. There are no third-party packages.
+
+```mermaid
+flowchart LR
+  P[Presentation<br>phone and CarPlay] --> D[Domain<br>models and rules]
+  A[Data<br>servers, storage, player, web] --> D
+  P --> A
+  DI[DI<br>AppContainer] --> P
+  DI --> A
+  A -- names, pictures, progress --> W[Home Screen widget]
+```
 
 | Folder | Holds |
 |---|---|
-| `App` | Launch and the phone window |
-| `Presentation` | Screens by feature, the CarPlay interface, navigation and stores |
-| `Domain` | Models, rules and protocols, with no UI |
-| `Data` | Server, playlist parsing, storage, player and web page control |
-| `DI` | `AppContainer`, which builds and connects shared objects |
-| `DesignSystem` | `App*` components and styles |
-| `Resources` | Info.plist, permissions and icon |
-
-Beside the app folder:
-
-| Folder | Holds |
-|---|---|
-| `Shared` | Colors, type, spacing, links and saved widget data, used by the app and the widget |
+| `CasaCarTV/App` | Launch and the phone window |
+| `CasaCarTV/Presentation` | Screens by feature, the CarPlay interface, navigation and stores |
+| `CasaCarTV/Domain` | Models, rules and protocols, with no UI |
+| `CasaCarTV/Data` | Servers, playlist parsing, storage, player and web page control |
+| `CasaCarTV/DI` | `AppContainer`, which builds and connects shared objects |
+| `CasaCarTV/DesignSystem` | `App*` components and styles |
+| `Shared` | Colors, type, spacing, links and widget data, used by the app and the widget |
 | `CasaCarTVWidget` | The Home Screen widget |
+| `CasaCarTVTests` | Unit tests |
 
-The app writes the widget's data to the App Group `group.com.mostafa.CarStreamTV`. Never put stream links there: they contain the playlist password.
+New files are picked up automatically, because the project uses synchronized folders.
 
-New files are picked up automatically; the project uses synchronized folders.
+### Things to know before changing code
+
+- **Old names are kept on purpose.** The app was once called CarStreamTV. The app ID, App Group and saved-data names still say so, because changing them would lose saved playlists.
+- **Never put stream links in the widget's data.** They can contain the playlist password. Xtream passwords are stored in the Keychain.
+- **Plain HTTP is allowed** (`NSAllowsArbitraryLoads`), because many playlist servers don't support HTTPS.
 
 ## Limits
 
-- CarPlay's navigation permission is meant for maps. Expect App Store review to reject video.
-- Netflix and similar services block video inside other apps.
-- `NSAllowsArbitraryLoads` is on because many playlist servers use plain HTTP.
+- **App Store:** the CarPlay permission it uses is meant for navigation apps. Expect review to reject video.
+- **Protected services:** Netflix and similar sites block video inside other apps.
+- **Not yet:** Arabic with right-to-left layout, and iPad layouts.
+
+## Trademarks
+
+CasaCarTV is a personal project. It is not affiliated with or endorsed by Apple, Real Madrid C.F., or any website or service it can open. Their names, logos and crests belong to their owners.
