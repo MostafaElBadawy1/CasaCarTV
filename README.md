@@ -81,7 +81,7 @@ swiftlint
 SwiftUI on the phone, UIKit and CarPlay templates in the car, AVFoundation for playback and WebKit for websites. There are no third-party packages.
 
 ```mermaid
-flowchart LR
+flowchart TD
   P[Presentation<br>phone and CarPlay] --> D[Domain<br>models and rules]
   A[Data<br>servers, storage, player, web] --> D
   P --> A
