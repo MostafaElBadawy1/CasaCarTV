@@ -35,6 +35,7 @@ final class WebVideoZoom: NSObject {
     private static let startScript = """
     if (window.videoZoom) window.videoZoom.stop();
     const mark = 'data-carstream-zoom';
+    const pathMark = 'data-carstream-zoom-path';
     const isShown = v => v.getClientRects().length > 0;
     const area = v => v.clientWidth * v.clientHeight;
     const pick = () => {
@@ -42,12 +43,16 @@ final class WebVideoZoom: NSObject {
         return shown.find(v => v.hasAttribute(mark))
             || shown.sort((a, b) => (!b.paused - !a.paused) || (area(b) - area(a)))[0];
     };
-    const clear = () => document.querySelectorAll('[' + mark + ']').forEach(e => e.removeAttribute(mark));
+    const clear = () => [mark, pathMark].forEach(name =>
+        document.querySelectorAll('[' + name + ']').forEach(e => e.removeAttribute(name)));
     const sync = () => {
         const video = pick();
         if (!video) { clear(); return false; }
         if (!video.hasAttribute(mark)) { clear(); video.setAttribute(mark, ''); }
         document.documentElement.setAttribute(mark, '');
+        for (let e = video.parentElement; e && e !== document.body; e = e.parentElement) {
+            if (!e.hasAttribute(pathMark)) e.setAttribute(pathMark, '');
+        }
         return true;
     };
     if (!sync()) return false;
@@ -57,8 +62,16 @@ final class WebVideoZoom: NSObject {
             overflow: hidden !important; background: #000 !important;
         }
         html[data-carstream-zoom] body * { visibility: hidden !important; }
+        /* A shifted, faded or clipped container would do the same to the video inside it. */
+        html[data-carstream-zoom] body [data-carstream-zoom-path] {
+            transform: none !important; translate: none !important; scale: none !important; rotate: none !important;
+            perspective: none !important; filter: none !important; backdrop-filter: none !important;
+            clip-path: none !important; contain: none !important; container-type: normal !important;
+            will-change: auto !important; overflow: visible !important;
+            opacity: 1 !important; transition: none !important; animation: none !important;
+        }
         html[data-carstream-zoom] body video[data-carstream-zoom] {
-            visibility: visible !important;
+            visibility: visible !important; opacity: 1 !important; transition: none !important;
             position: fixed !important; inset: 0 !important; margin: 0 !important; transform: none !important;
             width: 100vw !important; height: 100vh !important;
             max-width: none !important; max-height: none !important;

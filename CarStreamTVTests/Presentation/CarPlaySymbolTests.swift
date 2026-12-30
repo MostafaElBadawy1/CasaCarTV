@@ -2,6 +2,7 @@ import Testing
 import UIKit
 @testable import CarStreamTV
 
+@MainActor
 @Suite("CarPlay list symbols")
 struct CarPlaySymbolTests {
     @Test("symbols are white on dark and black on light", arguments: [

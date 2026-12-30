@@ -97,4 +97,18 @@ struct WebVideoZoomTests {
         webApps.toggleFullscreenVideoFocus()
         try await wait { try await self.evaluate("getComputedStyle(document.getElementById('h')).visibility === 'visible'") }
     }
+
+    @Test("fills the screen from inside a shifted, faded, clipped player")
+    func shiftedPlayer() async throws {
+        try await load(
+            "<div id='p' style='margin-top:48px;height:90px;overflow:hidden;opacity:0;transform:translateY(0)'><video id='a'></video></div>",
+            marker: "one"
+        )
+        webApps.toggleFullscreenVideoFocus()
+        try await wait { self.webApps.isVideoZoomed }
+        #expect(try await evaluate(fillsScreen("a")))
+        #expect(try await evaluate("(s=>s.opacity==='1'&&s.overflow==='visible')(getComputedStyle(document.getElementById('p')))"))
+        webApps.toggleFullscreenVideoFocus()
+        try await wait { try await self.evaluate("getComputedStyle(document.getElementById('p')).opacity === '0'") }
+    }
 }
