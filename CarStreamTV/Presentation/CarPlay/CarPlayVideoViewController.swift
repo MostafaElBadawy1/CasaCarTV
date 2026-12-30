@@ -90,7 +90,7 @@ final class CarPlayVideoViewController: UIViewController {
     private func activateConstraints() {
         NSLayoutConstraint.activate([
             idleView.centerXAnchor.constraint(equalTo: videoContainer.centerXAnchor),
-            idleView.centerYAnchor.constraint(equalTo: videoContainer.centerYAnchor),
+            idleView.centerYAnchor.constraint(equalTo: videoContainer.centerYAnchor, constant: 12),
             idleView.widthAnchor.constraint(lessThanOrEqualTo: videoContainer.widthAnchor, constant: -40),
             banner.leadingAnchor.constraint(equalTo: videoContainer.leadingAnchor, constant: 14),
             banner.trailingAnchor.constraint(lessThanOrEqualTo: videoContainer.trailingAnchor, constant: -76),
