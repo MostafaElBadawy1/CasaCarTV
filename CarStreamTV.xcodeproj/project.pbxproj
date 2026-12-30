@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000086 /* VeloTVWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000081 /* VeloTVWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A10000000000000000000086 /* CasaCarTVWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000081 /* CasaCarTVWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -23,7 +23,7 @@
 			containerPortal = A10000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000080;
-			remoteInfo = VeloTVWidget;
+			remoteInfo = CasaCarTVWidget;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -34,7 +34,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				A10000000000000000000086 /* VeloTVWidget.appex in Embed Foundation Extensions */,
+				A10000000000000000000086 /* CasaCarTVWidget.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -54,7 +54,7 @@
 		A10000000000000000000038 /* Widget-Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Widget-Base.xcconfig"; sourceTree = "<group>"; };
 		A10000000000000000000039 /* Widget-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Widget-Debug.xcconfig"; sourceTree = "<group>"; };
 		A1000000000000000000003A /* Widget-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Widget-Release.xcconfig"; sourceTree = "<group>"; };
-		A10000000000000000000081 /* VeloTVWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VeloTVWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000081 /* CasaCarTVWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CasaCarTVWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -65,12 +65,12 @@
 			);
 			target = A10000000000000000000010 /* CarStreamTV */;
 		};
-		A10000000000000000000045 /* Exceptions for "VeloTVWidget" folder in "VeloTVWidget" target */ = {
+		A10000000000000000000045 /* Exceptions for "CasaCarTVWidget" folder in "CasaCarTVWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = A10000000000000000000080 /* VeloTVWidget */;
+			target = A10000000000000000000080 /* CasaCarTVWidget */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -93,12 +93,12 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
-		A10000000000000000000044 /* VeloTVWidget */ = {
+		A10000000000000000000044 /* CasaCarTVWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				A10000000000000000000045 /* Exceptions for "VeloTVWidget" folder in "VeloTVWidget" target */,
+				A10000000000000000000045 /* Exceptions for "CasaCarTVWidget" folder in "CasaCarTVWidget" target */,
 			);
-			path = VeloTVWidget;
+			path = CasaCarTVWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -133,7 +133,7 @@
 			children = (
 				A10000000000000000000041 /* CarStreamTV */,
 				A10000000000000000000043 /* Shared */,
-				A10000000000000000000044 /* VeloTVWidget */,
+				A10000000000000000000044 /* CasaCarTVWidget */,
 				A10000000000000000000042 /* CarStreamTVTests */,
 				A10000000000000000000003 /* Config */,
 				A10000000000000000000004 /* Products */,
@@ -161,7 +161,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000011 /* CarStreamTV.app */,
-				A10000000000000000000081 /* VeloTVWidget.appex */,
+				A10000000000000000000081 /* CasaCarTVWidget.appex */,
 				A10000000000000000000021 /* CarStreamTVTests.xctest */,
 			);
 			name = Products;
@@ -214,9 +214,9 @@
 			productReference = A10000000000000000000021 /* CarStreamTVTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		A10000000000000000000080 /* VeloTVWidget */ = {
+		A10000000000000000000080 /* CasaCarTVWidget */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000063 /* Build configuration list for PBXNativeTarget "VeloTVWidget" */;
+			buildConfigurationList = A10000000000000000000063 /* Build configuration list for PBXNativeTarget "CasaCarTVWidget" */;
 			buildPhases = (
 				A10000000000000000000082 /* Sources */,
 				A10000000000000000000083 /* Frameworks */,
@@ -228,11 +228,11 @@
 			);
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000043 /* Shared */,
-				A10000000000000000000044 /* VeloTVWidget */,
+				A10000000000000000000044 /* CasaCarTVWidget */,
 			);
-			name = VeloTVWidget;
-			productName = VeloTVWidget;
-			productReference = A10000000000000000000081 /* VeloTVWidget.appex */;
+			name = CasaCarTVWidget;
+			productName = CasaCarTVWidget;
+			productReference = A10000000000000000000081 /* CasaCarTVWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -272,7 +272,7 @@
 			projectRoot = "";
 			targets = (
 				A10000000000000000000010 /* CarStreamTV */,
-				A10000000000000000000080 /* VeloTVWidget */,
+				A10000000000000000000080 /* CasaCarTVWidget */,
 				A10000000000000000000020 /* CarStreamTVTests */,
 			);
 		};
@@ -334,7 +334,7 @@
 		};
 		A10000000000000000000053 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A10000000000000000000080 /* VeloTVWidget */;
+			target = A10000000000000000000080 /* CasaCarTVWidget */;
 			targetProxy = A10000000000000000000052 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -443,7 +443,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000063 /* Build configuration list for PBXNativeTarget "VeloTVWidget" */ = {
+		A10000000000000000000063 /* Build configuration list for PBXNativeTarget "CasaCarTVWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000076 /* Debug */,

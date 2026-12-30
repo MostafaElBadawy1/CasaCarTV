@@ -1,5 +1,5 @@
 // Values the app and its widget must agree on.
-APP_DISPLAY_NAME = VeloTV
+APP_DISPLAY_NAME = CasaCarTV
 APP_BUNDLE_IDENTIFIER = com.mostafa.CarStreamTV.CarPlay
 APP_GROUP_IDENTIFIER = group.com.mostafa.CarStreamTV
 CODE_SIGN_STYLE = Automatic

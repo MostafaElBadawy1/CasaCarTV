@@ -1,4 +1,4 @@
-# VeloTV
+# CasaCarTV
 
 Live TV, movies, series and websites on iPhone, with video on the CarPlay screen.
 
@@ -40,7 +40,7 @@ Beside the app folder:
 | Folder | Holds |
 |---|---|
 | `Shared` | Colors, type, spacing, links and saved widget data, used by the app and the widget |
-| `VeloTVWidget` | The Home Screen widget |
+| `CasaCarTVWidget` | The Home Screen widget |
 
 The app writes the widget's data to the App Group `group.com.mostafa.CarStreamTV`. Never put stream links there: they contain the playlist password.
 

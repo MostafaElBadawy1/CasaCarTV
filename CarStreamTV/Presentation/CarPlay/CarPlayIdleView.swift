@@ -17,7 +17,7 @@ final class CarPlayIdleView: UIStackView {
         translatesAutoresizingMaskIntoConstraints = false
 
         let title = CarPlayLabel(size: 26, weight: .bold)
-        title.text = "VeloTV"
+        title.text = "CasaCarTV"
         detailLabel.textAlignment = .center
         let parked = CarPlayLabel(size: 12, weight: .semibold, color: CarPlayPalette.onAccent, badge: CarPlayPalette.accent)
         parked.text = "Watch only while parked"

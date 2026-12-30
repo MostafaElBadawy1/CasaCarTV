@@ -11,7 +11,7 @@ struct DeepLinkTests {
         #expect(DeepLink(url: try #require(link.url)) == link)
     }
 
-    @Test("ignores other links", arguments: ["https://example.com/play?id=1", "velotv://delete?id=1", "velotv://play", "velotv://play?id="])
+    @Test("ignores other links", arguments: ["https://example.com/play?id=1", "casacartv://delete?id=1", "casacartv://play", "casacartv://play?id="])
     func rejects(address: String) throws {
         #expect(DeepLink(url: try #require(URL(string: address))) == nil)
     }

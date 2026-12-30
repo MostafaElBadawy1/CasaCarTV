@@ -4,7 +4,7 @@ import Foundation
 enum DeepLink: Equatable {
     case play(itemID: String)
 
-    private static let scheme = "velotv"
+    private static let scheme = "casacartv"
 
     init?(url: URL) {
         guard url.scheme == Self.scheme, url.host() == "play",

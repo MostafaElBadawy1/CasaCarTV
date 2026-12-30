@@ -6,7 +6,7 @@ struct HomeHeader: View {
 
     var body: some View {
         HStack {
-            AppText(verbatim: "VeloTV", font: AppFonts.wordmark).accessibilityAddTraits(.isHeader)
+            AppText(verbatim: "CasaCarTV", font: AppFonts.wordmark).accessibilityAddTraits(.isHeader)
             Spacer()
             HStack(spacing: 6) {
                 AppIcon(name: isCarConnected ? "car.fill" : "car", font: .subheadline, color: tint)

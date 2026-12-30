@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct VeloTVWidgetBundle: WidgetBundle {
+struct CasaCarTVWidgetBundle: WidgetBundle {
     var body: some Widget {
         WatchWidget()
     }

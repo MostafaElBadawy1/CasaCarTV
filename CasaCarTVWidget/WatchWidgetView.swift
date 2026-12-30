@@ -32,7 +32,7 @@ struct WatchWidgetView: View {
                 AppIcon(name: "play.tv.fill", font: .title2, color: AppColors.accentFill)
                 Spacer(minLength: 0)
                 AppText("Nothing here yet", font: AppFonts.tileTitle, color: AppColors.onVideo)
-                AppText("Watch something in VeloTV.", font: AppFonts.caption, color: AppColors.onVideoSecondary)
+                AppText("Watch something in CasaCarTV.", font: AppFonts.caption, color: AppColors.onVideoSecondary)
             }
             .padding(AppDimensions.spaceL)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
