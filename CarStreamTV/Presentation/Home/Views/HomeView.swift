@@ -22,7 +22,7 @@ struct HomeView: View {
                     if store.profiles.isEmpty {
                         HomeSetupCard(addPlaylist: { isAddingPlaylist = true }, tryDemo: store.loadDemoPlaylist)
                     }
-                    if let entry = content.continueEntry {
+                    if let entry = content.continueEntry, entry.id != router.playingItemID {
                         ContinueCard(entry: entry)
                     }
                     if !content.channels.isEmpty {

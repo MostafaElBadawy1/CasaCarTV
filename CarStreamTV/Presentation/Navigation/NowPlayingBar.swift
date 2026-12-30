@@ -19,7 +19,7 @@ struct NowPlayingBar: View {
                 toggle: player.togglePlayPause,
                 close: player.stop
             )
-        } else if webApps.isProjectedToCarPlay {
+        } else if webApps.isProjectedToCarPlay, router.tab != .web {
             bar(
                 title: webApps.currentTitle.nilIfBlank ?? "Web page",
                 detail: "On the car screen",

@@ -8,7 +8,6 @@ struct ContinueCard: View {
 
     private var item: MediaItem { entry.item }
     private var program: EPGProgram? { item.isLive ? store.currentProgram(for: item) : nil }
-    private var isOn: Bool { router.playingItemID == item.id }
 
     var body: some View {
         AppCard {
@@ -24,7 +23,7 @@ struct ContinueCard: View {
             if let progress {
                 AppProgressBar(value: progress)
             }
-            AppButton(title: buttonTitle, symbol: isOn ? "waveform" : "play.fill", kind: .primary, isWide: true) {
+            AppButton(title: buttonTitle, symbol: "play.fill", kind: .primary, isWide: true) {
                 router.play(item, in: item.isLive ? store.catalog.liveChannels : store.watchHistory.map(\.item))
             }
         }
@@ -38,7 +37,6 @@ struct ContinueCard: View {
     }
 
     private var buttonTitle: LocalizedStringKey {
-        if isOn { return "Playing now" }
         if item.isLive { return "Watch live" }
         guard let position = store.savedResumePosition(for: item) else { return "Play again" }
         return "Resume at \(PlaybackClock.text(position))"

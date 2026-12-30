@@ -1,42 +1,42 @@
-# CarStream TV (iOS & Apple CarPlay)
+# VeloTV
 
-A personal iOS + Apple CarPlay Xtream Codes & M3U IPTV streaming app built in Swift, SwiftUI, UIKit, AVFoundation, and CarPlay.
+Live TV, movies, series and websites on iPhone, with video on the CarPlay screen.
 
-## Features
+**Watch only while parked.** The app does not detect whether the car is moving.
 
-- **In-App CarPlay Video Canvas (`CPWindow` + `CPMapTemplate`)**:
-  - Renders live and on-demand streams directly inside CarPlay's `CPWindow` via `AVPlayerLayer` (no AirPlay Video in Car required).
-  - Auto-hiding navigation bar and 4 overlay controls: **Play/Pause**, **Previous Channel**, **Next Channel**, and **Aspect Fill / Fit**.
-  - Auto-hiding glassmorphic OSD banner showing channel logo, `LIVE` badge, current EPG show title, and progress bar.
-  - Full CarPlay browse UI (`CPTabBarTemplate` + paginated `CPListTemplate` + `CPSearchTemplate`) for **Live TV**, **Movies (VOD)**, **TV Series & Episodes**, **Favorites**, **Recently Watched**, and **Playlist Switching**.
-  - Also supports CarPlay Template-Only mode (`didConnect interfaceController:`) with iOS 26.4+ `CPPlaybackConfiguration` & `CPNowPlayingTemplate`.
-- **Full Xtream Codes API & M3U Support**:
-  - Live TV categories & channels, Short EPG (with automatic Base64 decoding), Movies (VOD) with metadata, TV Series with Seasons & Episodes.
-  - M3U / M3U8 URL import and local `.m3u`/`.m3u8` file import.
-  - Built-in **Public HLS Demo Streams** for immediate testing without entering server credentials.
-  - Keychain storage for Xtream passwords, local disk catalog caching for instant CarPlay startup, favorites, and VOD/episode resume positions.
-- **iPhone Companion App**:
-  - Full dark-mode SwiftUI interface synced live with CarPlay playback.
-  - Native video player with AirPlay route picker, audio & subtitle track selector, EPG guide, and aspect fill/fit toggle.
-  - Steering-wheel & dashboard media controls via `MPRemoteCommandCenter` and `MPNowPlayingInfoCenter`.
+## Run it
 
-## Running in Xcode Simulator (with CarPlay Screen)
+1. Open `CarStreamTV.xcodeproj` and choose the `CarStreamTV` scheme. It is the only one.
+2. Pick your iPhone or a simulator and press Run.
 
-1. Open `CarStreamTV.xcodeproj` in Xcode.
-2. Select an iPhone Simulator target and press **Run (⌘R)**.
-3. In the Simulator menu bar, choose **I/O → External Displays → CarPlay**.
-4. Open **CarStream TV** on the simulated CarPlay screen.
-5. In the iPhone Simulator app, go to **Sources** to add your Xtream Codes account (or tap **Load Free Public HLS Demo Streams**).
-6. Tap **Channels** on the CarPlay screen to browse and watch streams directly inside the CarPlay window!
+The CarPlay permission belongs to the app ID `com.mostafa.CarStreamTV.CarPlay` in `Config/App-Base.xcconfig`. Changing the ID removes the app from CarPlay and hides saved playlists.
 
-## Deploying to a Physical iPhone & Car Head Unit
+## Test it
 
-> **Important Apple Platform Note**
-> Apple restricts CarPlay entitlements (`com.apple.developer.carplay-maps`, `com.apple.developer.carplay-audio`, and `com.apple.developer.carplay-video`) on physical iPhones.
-> - **Xcode Simulator**: Works immediately without a paid account or approved CarPlay entitlement.
-> - **Physical iPhone + Real Car**: To show the app on a real car's CarPlay screen, your Apple Developer provisioning profile must include the CarPlay entitlement approved by Apple (otherwise iOS runs the app on your iPhone normally, and CarPlay hides the app icon on the car head unit).
-> - If you only want to run the iPhone companion app on a personal free Apple ID without CarPlay entitlements, remove `CarStreamTV/CarStreamTV.entitlements` from **Build Settings → Code Signing Entitlements** in Xcode.
+```bash
+xcodebuild test -project CarStreamTV.xcodeproj -scheme CarStreamTV -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+```
 
-## Safety Notice
+```bash
+swiftlint
+```
 
-Video playback on an in-car screen is intended **strictly while the vehicle is safely parked**. Never watch video while driving.
+## Where things live
+
+| Folder | Holds |
+|---|---|
+| `App` | Launch and the phone window |
+| `Presentation` | Screens by feature, the CarPlay interface, navigation and stores |
+| `Domain` | Models, rules and protocols, with no UI |
+| `Data` | Server, playlist parsing, storage, player and web page control |
+| `DI` | `AppContainer`, which builds and connects shared objects |
+| `DesignSystem` | Colors, type, spacing and `App*` components |
+| `Resources` | Info.plist, permissions, icon and colors |
+
+New files are picked up automatically; the project uses synchronized folders.
+
+## Limits
+
+- CarPlay's navigation permission is meant for maps. Expect App Store review to reject video.
+- Netflix and similar services block video inside other apps.
+- `NSAllowsArbitraryLoads` is on because many playlist servers use plain HTTP.

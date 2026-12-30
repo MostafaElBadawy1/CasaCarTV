@@ -35,7 +35,7 @@ extension AppStore {
               profile.type == .xtream else {
             return VODDetails(
                 item: item,
-                plot: item.subtitle,
+                plot: nil,
                 cast: nil,
                 director: nil,
                 genre: item.categoryName,

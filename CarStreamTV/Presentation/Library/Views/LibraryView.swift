@@ -22,7 +22,7 @@ struct LibraryView: View {
             .background(AppColors.background)
             .navigationTitle("Library")
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $query, prompt: section == .movies ? "Search movies" : "Search series")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: section == .movies ? "Search movies" : "Search series")
             .autocorrectionDisabled()
             .toolbar { SyncToolbarItem() }
             .navigationDestination(for: SeriesSummary.self) { SeriesDetailView(summary: $0) }

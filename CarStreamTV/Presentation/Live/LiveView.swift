@@ -31,7 +31,7 @@ struct LiveView: View {
             }
             .background(AppColors.background)
             .navigationTitle("Live")
-            .searchable(text: $query, prompt: "Search channels")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search channels")
             .autocorrectionDisabled()
             .onChange(of: categoryID) { limit = Self.pageSize }
             .onChange(of: query) { limit = Self.pageSize }
